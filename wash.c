@@ -172,6 +172,8 @@ char **wash_split_line(char *line)
     return tokens;
 }
 
+#define WASH_PROMPT ">"
+
 void wash_loop(void)
 {
     char *line;
@@ -179,7 +181,7 @@ void wash_loop(void)
     int status = 1;
 
     do {
-        printf("> ");
+        printf(WASH_PROMPT);
         line = wash_read_line();
         args = wash_split_line(line);
         status = wash_execute(args);
